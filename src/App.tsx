@@ -4,6 +4,7 @@ import { CalendarView } from './components/CalendarView';
 import { DiscoverySection } from './components/DiscoverySection';
 import { Header } from './components/Header';
 import { HeroSearch } from './components/HeroSearch';
+import { ImageCreditsModal } from './components/ImageCreditsModal';
 import { SavedSchedulesView } from './components/SavedSchedulesView';
 import { Toast, ToastMessage } from './components/Toast';
 import { getUniqueEvents, GIGS, INITIAL_SAVED_GIG_IDS } from './data/gigs';
@@ -16,6 +17,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('home');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [toast, setToast] = useState<ToastMessage | null>(null);
+  const [isImageCreditsOpen, setIsImageCreditsOpen] = useState(false);
 
   const [savedGigKeys, setSavedGigKeys] = useState<string[]>(() => {
     try {
@@ -147,6 +149,7 @@ export default function App() {
                 onSelectBand={handleSearchSubmit}
                 onToggleSaveGig={handleToggleSaveGig}
                 onToggleFollow={handleToggleFollow}
+                onOpenImageCredits={() => setIsImageCreditsOpen(true)}
               />
             )}
           </>
@@ -160,6 +163,7 @@ export default function App() {
               onSelectBand={handleSearchSubmit}
               onToggleSaveGig={handleToggleSaveGig}
               onToggleFollow={handleToggleFollow}
+              onOpenImageCredits={() => setIsImageCreditsOpen(true)}
             />
           </div>
         )}
@@ -220,13 +224,25 @@ export default function App() {
               >
                 관심 일정
               </button>
+              <button
+                type="button"
+                onClick={() => setIsImageCreditsOpen(true)}
+                className="text-neutral-300 hover:text-[#72F2B4] transition-colors"
+              >
+                사진 출처 · 저작권 안내
+              </button>
             </div>
           </div>
-          <p className="mt-6 pt-6 border-t border-white/5 text-xs text-neutral-600">
-            &copy; 2026 GigTracker. 본 사이트는 티켓을 직접 판매하지 않으며, 공식 채널 기준 공연 일정과 예매 오픈 정보를 안내합니다.
+          <p className="mt-6 pt-6 border-t border-white/5 text-xs text-neutral-500 leading-relaxed">
+            &copy; 2026 GigTracker. 본 사이트는 티켓을 직접 판매하지 않으며, 공식 채널 기준 공연 일정과 예매 오픈 정보를 안내합니다. 아티스트 프로필 사진은 공식 SNS 무단 복제가 아닌 Deezer 공개 아티스트 프로필 및 Wikimedia Commons 출처로 표시되며, 저작권은 각 아티스트와 소속사에 있습니다.
           </p>
         </div>
       </footer>
+
+      <ImageCreditsModal
+        isOpen={isImageCreditsOpen}
+        onClose={() => setIsImageCreditsOpen(false)}
+      />
 
       <Toast toast={toast} onDismiss={() => setToast(null)} />
     </div>

@@ -37,6 +37,9 @@ export interface Band {
   members: string;
   representativeTracks: string[];
   imageUrl: string;
+  imageSource: string;
+  imageSourceUrl?: string;
+  imageLicenseNote: string;
   officialUrl: string;
   officialLabel: string;
   recentNote?: string;

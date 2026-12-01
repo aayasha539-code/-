@@ -26,6 +26,7 @@ interface DiscoverySectionProps {
   onSelectBand: (bandName: string) => void;
   onToggleSaveGig: (gig: Gig) => void;
   onToggleFollow: (bandName: string) => void;
+  onOpenImageCredits: () => void;
 }
 
 type FilterOption =
@@ -55,6 +56,7 @@ export function DiscoverySection({
   onSelectBand,
   onToggleSaveGig,
   onToggleFollow,
+  onOpenImageCredits,
 }: DiscoverySectionProps) {
   const [activeFilter, setActiveFilter] = useState<FilterOption>('all');
   const [artistFilter, setArtistFilter] = useState<'all' | 'upcoming' | 'none'>('all');
@@ -548,9 +550,19 @@ export function DiscoverySection({
             <h2 className="text-2xl font-bold text-white tracking-tight">
               공식 채널 연동 아티스트
             </h2>
-            <p className="text-xs text-neutral-400 mt-1">
-              총 <span className="font-mono-num tabular-nums text-neutral-200">{BANDS.length}</span>팀 연동 · 예정 공연 보유{' '}
-              <span className="font-mono-num tabular-nums text-[#72F2B4]">{upcomingBandCount}</span>팀
+            <p className="text-xs text-neutral-400 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span>
+                총 <span className="font-mono-num tabular-nums text-neutral-200">{BANDS.length}</span>팀 연동 · 예정 공연 보유{' '}
+                <span className="font-mono-num tabular-nums text-[#72F2B4]">{upcomingBandCount}</span>팀
+              </span>
+              <span aria-hidden="true" className="text-neutral-600">·</span>
+              <button
+                type="button"
+                onClick={onOpenImageCredits}
+                className="text-neutral-300 hover:text-[#72F2B4] underline underline-offset-4 transition-colors"
+              >
+                아티스트 사진 출처 · 저작권 안내
+              </button>
             </p>
           </div>
 

@@ -13,6 +13,7 @@ import {
   FESTIVAL_BANNER_IMAGE,
   getUniqueEvents,
   GIGS,
+  IMAGE_SOURCES,
   SCHEDULE_UPDATED_AT,
   TRENDING_BAND_NAMES,
 } from '../data/gigs';
@@ -147,6 +148,8 @@ export function BandProfileSection({
     members: '',
     representativeTracks: [],
     imageUrl: FESTIVAL_BANNER_IMAGE,
+    imageSource: IMAGE_SOURCES.GENERATED_BANNER.source,
+    imageLicenseNote: IMAGE_SOURCES.GENERATED_BANNER.licenseNote,
     officialUrl: '',
     officialLabel: '',
   };
@@ -235,6 +238,11 @@ export function BandProfileSection({
                 <span className="text-neutral-300">
                   {displayBand.representativeTracks.join(' · ')}
                 </span>
+              </p>
+              <p>
+                <span className="text-neutral-500">사진 출처</span>
+                <span aria-hidden="true" className="mx-2">·</span>
+                <span className="text-neutral-400">{displayBand.imageSource}</span>
               </p>
             </div>
           </div>

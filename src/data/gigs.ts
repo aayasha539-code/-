@@ -2,13 +2,33 @@ import { Band, Gig } from '../types/gig';
 
 const BASE_URL = import.meta.env.BASE_URL;
 
+export const IMAGE_SOURCES = {
+  DEEZER: {
+    source: 'Deezer 공개 아티스트 프로필 (소속사·음원 유통사 제공)',
+    sourceUrl: 'https://www.deezer.com/',
+    licenseNote: '저작권은 각 아티스트 및 소속사에 있으며, 비영리 공연 일정 안내 목적으로만 표시됩니다.',
+  },
+  WIKIMEDIA: {
+    source: 'Wikimedia Commons (공연 라이브 사진)',
+    sourceUrl: 'https://commons.wikimedia.org/',
+    licenseNote: 'Creative Commons (CC BY-SA) 라이선스 기준 출처 표기',
+  },
+  GENERATED_BANNER: {
+    source: 'GigTracker 자체 제작 무대 일러스트',
+    licenseNote: '페스티벌 안내 배너용 자체 생성 이미지',
+  },
+} as const;
+
 export const FESTIVAL_BANNER_IMAGE = `${BASE_URL}src/assets/images/hero_festival_stage_1794891002156.jpg`;
 
 const bandPhoto = (id: string) => `${BASE_URL}images/bands/${id}.jpg`;
 
 export const SCHEDULE_UPDATED_AT = '2026. 11. 27 기준';
 
-export const BANDS: Band[] = [
+type RawBand = Omit<Band, 'imageSource' | 'imageSourceUrl' | 'imageLicenseNote'> &
+  Partial<Pick<Band, 'imageSource' | 'imageSourceUrl' | 'imageLicenseNote'>>;
+
+const RAW_BANDS: RawBand[] = [
   {
     id: 'touched',
     name: '터치드',
@@ -433,6 +453,9 @@ export const BANDS: Band[] = [
     members: '김종완 · 이재경 · 이정훈',
     representativeTracks: ['기억을 걷는 시간', '마음을 잃다', 'Stay', '지구가 태양을 네 번'],
     imageUrl: bandPhoto('nell'),
+    imageSource: IMAGE_SOURCES.WIKIMEDIA.source,
+    imageSourceUrl: IMAGE_SOURCES.WIKIMEDIA.sourceUrl,
+    imageLicenseNote: IMAGE_SOURCES.WIKIMEDIA.licenseNote,
     officialUrl: 'https://www.instagram.com/spacebohemians/',
     officialLabel: '@spacebohemians',
   },
@@ -510,6 +533,13 @@ export const BANDS: Band[] = [
     officialLabel: '@letsroll_nf',
   },
 ];
+
+export const BANDS: Band[] = RAW_BANDS.map((band) => ({
+  ...band,
+  imageSource: band.imageSource ?? IMAGE_SOURCES.DEEZER.source,
+  imageSourceUrl: band.imageSourceUrl ?? IMAGE_SOURCES.DEEZER.sourceUrl,
+  imageLicenseNote: band.imageLicenseNote ?? IMAGE_SOURCES.DEEZER.licenseNote,
+}));
 
 // Shared Festival / Joint Concert Definitions (Verified 2026.11.28 ~ 2027.02.28 schedule)
 const CDF_LINEUP = ['실리카겔', '혁오', '터치드', '라쿠나', '원위', '극동아시아타이거즈', 'FT아일랜드', '씨엔블루', '솔루션스'];
