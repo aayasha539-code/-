@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GigTracker - 밴드 공연 및 페스티벌 통합 예매</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 커스텀 브랜드 컬러 및 애니메이션 설정 */
+        :root {
+            --color-teal: #088F8F;
+            --color-amber: #F2B441;
+            --color-mint: #72F2B4;
+            --bg-base: #121212;
+            --bg-surface: #1e1e1e;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: #ffffff;
+            font-family: 'Inter', 'Helvetica Neue', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 커스텀 유틸리티 클래스 */
+        .text-teal { color: var(--color-teal); }
+        .text-amber { color: var(--color-amber); }
+        .text-mint { color: var(--color-mint); }
+        
+        .bg-teal { background-color: var(--color-teal); }
+        .bg-amber { background-color: var(--color-amber); }
+        .bg-surface { background-color: var(--bg-surface); }
+        
+        .hover-bg-teal-dark:hover { background-color: #067272; }
+        .hover-scale { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .hover-scale:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-base); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-teal); }
+
+        /* 모달 애니메이션 */
+        .modal-enter { opacity: 0; transform: scale(0.9); transition: all 0.3s ease-out; }
+        .modal-enter-active { opacity: 1; transform: scale(1); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 글로벌 헤더 네비게이션 -->
+    <header class="sticky top-0 z-40 bg-[#1e1e1e]/90 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- 로고 -->
+                <div class="flex-shrink-0 cursor-pointer" onclick="showMessage('홈 화면입니다.')">
+                    <span class="text-2xl font-black tracking-tighter text-teal">Gig<span class="text-white">Tracker</span></span>
+                </div>
+                
+                <!-- 데스크탑 검색창 -->
+                <div class="hidden md:block flex-1 max-w-lg mx-8">
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </div>
+                        <input type="text" id="searchInput" 
+                            class="block w-full pl-10 pr-3 py-2 border border-transparent rounded-full leading-5 bg-gray-800 text-gray-300 placeholder-gray-500 focus:outline-none focus:bg-gray-700 focus:text-white focus:border-gray-700 transition duration-150 ease-in-out sm:text-sm" 
+                            placeholder="#그루브있는 #베이시스트가_돋보이는 #라이브클럽"
+                            onkeypress="handleSearch(event)">
+                    </div>
+                </div>
+
+                <!-- 네비게이션 링크 -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-white hover:text-[var(--color-mint)] px-3 py-2 rounded-md text-sm font-medium transition-colors">홈</a>
+                    <a href="#" class="text-gray-300 hover:text-[var(--color-mint)] px-3 py-2 rounded-md text-sm font-medium transition-colors" onclick="showMessage('캘린더 뷰는 준비 중입니다.')">캘린더</a>
+                    <a href="#" class="text-gray-300 hover:text-[var(--color-mint)] px-3 py-2 rounded-md text-sm font-medium transition-colors" onclick="showMessage('마이 티켓북 페이지로 이동합니다.')">마이 티켓북</a>
+                </nav>
+
+                <!-- 모바일 메뉴 버튼 -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-gray-300 hover:text-white focus:outline-none p-2" onclick="showMessage('모바일 메뉴 오픈')">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex flex-col items-center justify-start pt-12 pb-24 px-4 sm:px-6 lg:px-8 w-full max-w-7xl mx-auto min-h-[80vh]">
+        <!-- 대형 검색 히어로 섹션 -->
+        <div id="searchHero" class="w-full max-w-3xl text-center transition-all duration-700 ease-in-out transform mt-20">
+            <h1 id="heroTitle" class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white mb-8 tracking-tight transition-opacity duration-300">
+                어떤 <span class="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-teal)] to-[var(--color-mint)]">밴드</span>의 무대를<br>기다리고 계신가요?
+            </h1>
+            <div class="relative w-full group">
+                <input type="text" id="mainSearchInput" 
+                    class="w-full bg-surface border-2 border-gray-700 text-white rounded-full py-5 pl-8 pr-16 text-lg md:text-xl focus:outline-none focus:border-[var(--color-teal)] transition-all shadow-2xl placeholder-gray-500 group-hover:border-gray-500" 
+                    placeholder="밴드 이름을 검색해보세요 (예: 실리카겔)"
+                    onkeypress="handleMainSearch(event)">
+                <button onclick="executeSearch()" class="absolute right-3 top-3 bottom-3 bg-teal hover-bg-teal-dark text-white rounded-full w-14 flex items-center justify-center transition-colors shadow-lg">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                </button>
+            </div>
+            
+            <!-- 실시간 인기 검색어 -->
+            <div id="trendingKeywords" class="mt-8 transition-opacity duration-500">
+                <p class="text-gray-400 text-sm mb-4">🔥 실시간 인기 검색 밴드</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button class="px-5 py-2 rounded-full bg-surface text-gray-300 hover:text-[var(--color-amber)] hover:border-[var(--color-amber)] border border-gray-700 text-sm font-medium transition-colors shadow-sm" onclick="setSearch('실리카겔')"># 실리카겔</button>
+                    <button class="px-5 py-2 rounded-full bg-surface text-gray-300 hover:text-[var(--color-amber)] hover:border-[var(--color-amber)] border border-gray-700 text-sm font-medium transition-colors shadow-sm" onclick="setSearch('새소년')"># 새소년</button>
+                    <button class="px-5 py-2 rounded-full bg-surface text-gray-300 hover:text-[var(--color-amber)] hover:border-[var(--color-amber)] border border-gray-700 text-sm font-medium transition-colors shadow-sm" onclick="setSearch('잔나비')"># 잔나비</button>
+                    <button class="px-5 py-2 rounded-full bg-surface text-gray-300 hover:text-[var(--color-amber)] hover:border-[var(--color-amber)] border border-gray-700 text-sm font-medium transition-colors shadow-sm" onclick="setSearch('루시')"># 루시</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 검색 결과 영역 (밴드 프로필 & 일정 리스트) - 초기 숨김 -->
+        <div id="searchResults" class="w-full max-w-4xl mt-12 hidden opacity-0 transition-opacity duration-1000 ease-out">
+            
+            <!-- 밴드 프로필 카드 -->
+            <div class="bg-surface border border-gray-800 rounded-3xl p-6 sm:p-10 flex flex-col sm:flex-row items-center gap-8 shadow-2xl relative overflow-hidden mb-12">
+                <!-- 장식용 배경 효과 -->
+                <div class="absolute -right-20 -top-20 w-64 h-64 bg-[var(--color-teal)]/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="w-36 h-36 sm:w-48 sm:h-48 rounded-full bg-gray-900 flex-shrink-0 border-4 border-gray-800 shadow-[0_0_20px_rgba(8,143,143,0.2)] overflow-hidden">
+                    <img src="https://placehold.co/400x400/121212/088F8F?text=Band+Photo" alt="Band Profile" class="w-full h-full object-cover">
+                </div>
+                <div class="text-center sm:text-left flex-grow z-10">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-end gap-4 mb-3">
+                        <h2 id="bandNameTitle" class="text-3xl sm:text-4xl font-extrabold text-white">밴드 이름</h2>
+                        <button onclick="showMessage('관심 밴드로 등록되었습니다. 새 일정이 생기면 가장 먼저 알려드릴게요!')" class="px-5 py-1.5 rounded-full border-2 border-[var(--color-mint)] text-[var(--color-mint)] hover:bg-[var(--color-mint)] hover:text-black font-bold text-sm transition-all transform hover:scale-105 mb-1 sm:mb-2">
+                            + 팔로우
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap justify-center sm:justify-start gap-2 mb-4">
+                        <span class="text-xs font-semibold bg-gray-800 text-gray-300 px-3 py-1 rounded-full">#인디록</span>
+                        <span class="text-xs font-semibold bg-gray-800 text-gray-300 px-3 py-1 rounded-full">#얼터너티브</span>
+                        <span class="text-xs font-semibold bg-gray-800 text-gray-300 px-3 py-1 rounded-full">#라이브장인</span>
+                    </div>
+                    <p class="text-gray-400 text-sm sm:text-base max-w-xl leading-relaxed">
+                        독보적인 사운드와 강렬한 퍼포먼스로 무대를 장악하는 밴드입니다. 다가오는 일정에서 그들의 에너지를 직접 확인하세요.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 공연 일정 리스트 -->
+            <div class="w-full">
+                <h3 class="text-xl sm:text-2xl font-bold mb-6 flex items-center text-white">
+                    <span class="w-1.5 h-6 bg-amber mr-3 rounded-full inline-block bg-[var(--color-amber)]"></span>
+                    다가오는 공연 일정
+                </h3>
+                
+                <div class="flex flex-col gap-4">
+                    <!-- 리스트 아이템 1 -->
+                    <div class="bg-surface border border-gray-800 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 hover-scale relative overflow-hidden group">
+                        <div class="absolute left-0 top-0 bottom-0 w-1 bg-[var(--color-teal)] group-hover:w-2 transition-all"></div>
+                        <div class="flex flex-col sm:flex-row gap-4 sm:gap-10 w-full pl-2">
+                            <div class="flex flex-col w-32 flex-shrink-0">
+                                <span class="text-[var(--color-teal)] font-bold text-xl mb-1">11. 25 (토)</span>
+                                <span class="text-gray-500 text-sm font-medium">오후 7:00</span>
+                            </div>
+                            <div class="flex flex-col flex-grow">
+                                <h4 class="text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-[var(--color-mint)] transition-colors">단독 콘서트 [The Awakening]</h4>
+                                <p class="text-gray-400 text-sm flex items-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    블루스퀘어 마스터카드홀
+                                </p>
+                            </div>
+                        </div>
+                        <button onclick="openBookingModal('단독 콘서트 [The Awakening]')" class="w-full md:w-auto flex-shrink-0 bg-teal hover-bg-teal-dark text-white font-bold py-3 sm:py-4 px-10 rounded-xl transition-all transform hover:scale-105 shadow-lg">
+                            예매하기
+                        </button>
+                    </div>
+
+                    <!-- 리스트 아이템 2 -->
+                    <div class="bg-surface border border-gray-800 rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 hover-scale relative overflow-hidden group">
+                        <div class="absolute left-0 top-0 bottom-0 w-1 bg-transparent group-hover:bg-[var(--color-amber)] transition-all"></div>
+                        <div class="flex flex-col sm:flex-row gap-4 sm:gap-10 w-full pl-2">
+                            <div class="flex flex-col w-32 flex-shrink-0">
+                                <span class="text-gray-300 font-bold text-xl mb-1">12. 10 (일)</span>
+                                <span class="text-gray-500 text-sm font-medium">오후 2:00 ~</span>
+                            </div>
+                            <div class="flex flex-col flex-grow">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <h4 class="text-lg sm:text-xl font-bold text-white group-hover:text-[var(--color-amber)] transition-colors">2026 윈터 뮤직 페스티벌</h4>
+                                    <span class="bg-[var(--color-amber)]/20 text-[var(--color-amber)] text-[10px] px-2 py-0.5 rounded font-bold border border-[var(--color-amber)]/30">페스티벌</span>
+                                </div>
+                                <p class="text-gray-400 text-sm flex items-center gap-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    킨텍스 제1전시장
+                                </p>
+                            </div>
+                        </div>
+                        <button onclick="openBookingModal('2026 윈터 뮤직 페스티벌')" class="w-full md:w-auto flex-shrink-0 bg-surface border-2 border-[var(--color-teal)] text-[var(--color-teal)] hover:bg-[var(--color-teal)] hover:text-white font-bold py-3 sm:py-4 px-10 rounded-xl transition-all transform hover:scale-105 shadow-lg">
+                            예매하기
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="bg-black py-10 border-t border-gray-900 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+            <div class="md:flex md:items-center md:justify-between">
+                <div class="flex justify-center md:justify-start mb-6 md:mb-0">
+                    <span class="text-xl font-black tracking-tighter text-gray-500">GigTracker</span>
+                </div>
+                <div class="flex flex-wrap justify-center md:justify-end gap-4 text-sm text-gray-500">
+                    <a href="#" class="hover:text-white transition-colors">이용약관</a>
+                    <a href="#" class="hover:text-white transition-colors">개인정보처리방침</a>
+                    <a href="#" class="hover:text-white transition-colors">기획사 입점문의</a>
+                    <a href="#" class="hover:text-white transition-colors">고객센터</a>
+                </div>
+            </div>
+            <p class="mt-8 text-sm text-gray-600 text-center md:text-left">
+                &copy; 2026 GigTracker Inc. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 커스텀 메시지 모달 (alert 대체용) -->
+    <div id="customModal" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-black/70 backdrop-blur-sm">
+        <div id="modalContent" class="bg-surface border border-gray-700 p-8 rounded-2xl max-w-sm w-full mx-4 shadow-2xl modal-enter">
+            <div class="text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-[var(--color-mint)]/20 mb-4">
+                    <svg class="h-6 w-6 text-[var(--color-mint)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h3 class="text-lg font-medium text-white mb-2" id="modalText">메시지 내용</h3>
+                <p class="text-sm text-gray-400 mb-6" id="modalSubText">현재 데모 버전으로, 실제 페이지 이동은 생략됩니다.</p>
+                <button onclick="closeMessage()" class="w-full inline-flex justify-center rounded-xl border border-transparent px-4 py-3 bg-[var(--color-teal)] text-base font-bold text-white hover:bg-[#067272] focus:outline-none transition-colors sm:text-sm">
+                    확인
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 인터랙션 스크립트 -->
+    <script>
+        // 상단 헤더 검색 (기존)
+        function handleSearch(event) {
+            if (event.key === 'Enter') {
+                const keyword = document.getElementById('searchInput').value;
+                if(keyword.trim() !== '') {
+                    showMessage(`'${keyword}' 태그가 포함된 공연을 검색 중입니다...`);
+                    document.getElementById('searchInput').value = '';
+                } else {
+                    showMessage('검색할 무드 태그나 아티스트를 입력해주세요.');
+                }
+            }
+        }
+
+        // 메인 히어로 밴드 검색 처리
+        function handleMainSearch(event) {
+            if (event.key === 'Enter') {
+                executeSearch();
+            }
+        }
+
+        function executeSearch() {
+            const input = document.getElementById('mainSearchInput').value.trim();
+            if (!input) {
+                showMessage('검색할 밴드 이름을 입력해주세요.');
+                return;
+            }
+            showBandProfileAndGigs(input);
+        }
+
+        function setSearch(keyword) {
+            document.getElementById('mainSearchInput').value = keyword;
+            executeSearch();
+        }
+
+        function showBandProfileAndGigs(bandName) {
+            // 레이아웃 전환 애니메이션
+            const hero = document.getElementById('searchHero');
+            const title = document.getElementById('heroTitle');
+            const trending = document.getElementById('trendingKeywords');
+            const results = document.getElementById('searchResults');
+
+            // 히어로 섹션을 위로 올리고 제목 축소/숨김
+            hero.classList.remove('mt-20');
+            hero.classList.add('mt-4');
+            title.classList.add('hidden');
+            trending.classList.add('hidden');
+
+            // 밴드 이름 업데이트
+            document.getElementById('bandNameTitle').textContent = bandName;
+            
+            // 결과 영역 노출
+            results.classList.remove('hidden');
+            // 브라우저 리플로우를 강제하여 transition이 적용되도록 함
+            void results.offsetWidth;
+            results.classList.remove('opacity-0');
+            results.classList.add('opacity-100');
+        }
+
+        // 예매 모달 오픈
+        function openBookingModal(gigName) {
+            const modalText = document.getElementById('modalText');
+            const modalSubText = document.getElementById('modalSubText');
+            
+            modalText.innerHTML = `<span class="text-[var(--color-amber)]">${gigName}</span><br>예매를 진행하시겠습니까?`;
+            modalSubText.textContent = "좌석 선택 및 결제 모듈로 이동합니다.";
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalContent.classList.add('modal-enter-active');
+            }, 10);
+        }
+
+        // 커스텀 모달 제어 함수
+        const modal = document.getElementById('customModal');
+        const modalContent = document.getElementById('modalContent');
+        const modalText = document.getElementById('modalText');
+
+        function showMessage(text) {
+            modalText.textContent = text;
+            modal.classList.remove('hidden');
+            
+            // 약간의 딜레이를 주어 CSS 트랜지션이 적용되도록 함
+            setTimeout(() => {
+                modalContent.classList.add('modal-enter-active');
+            }, 10);
+        }
+
+        function closeMessage() {
+            modalContent.classList.remove('modal-enter-active');
+            
+            // 애니메이션이 끝난 후 숨김 처리
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // 모달 바깥 영역 클릭 시 닫기
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeMessage();
+            }
+        });
+    </script>
+</body>
+</html>

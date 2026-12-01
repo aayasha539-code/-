@@ -1,0 +1,6 @@
+{
+  "name": "GigTracker",
+  "description": "밴드 공연 및 페스티벌 통합 검색 · 좌석 예매 · 마이 티켓북 플랫폼",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
