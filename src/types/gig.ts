@@ -45,4 +45,4 @@ export interface Band {
   recentNote?: string;
 }
 
-export type ActiveTab = 'home' | 'explore' | 'calendar' | 'saved';
+export type ActiveTab = 'home' | 'explore' | 'artists' | 'calendar' | 'saved';

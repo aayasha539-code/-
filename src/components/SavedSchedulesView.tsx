@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Bookmark, Calendar, Clock, ExternalLink, MapPin, Trash2 } from 'lucide-react';
-import { BANDS, getUniqueEvents, GIGS } from '../data/gigs';
+import { BANDS, getUniqueEvents, GIGS, SCHEDULE_UPDATED_AT } from '../data/gigs';
 import { Gig } from '../types/gig';
 import { SmartImage } from './SmartImage';
 
@@ -39,7 +39,7 @@ export function SavedSchedulesView({
             관심 일정
           </h1>
           <p className="text-sm text-neutral-400 mt-1">
-            저장해 둔 공연의 예매 오픈 일시와 팔로우한 밴드의 새 공연 소식을 모아 확인하세요.
+            {SCHEDULE_UPDATED_AT} · 저장해 둔 공연의 예매 오픈 일시와 팔로우한 밴드의 새 공연 소식을 모아 확인하세요.
           </p>
         </div>
         <div className="text-sm text-neutral-300 font-mono-num tabular-nums">
@@ -146,9 +146,15 @@ export function SavedSchedulesView({
                           <span className="text-neutral-300">{gig.ticketVendor}</span>
                         </div>
                         {gig.presaleNote && (
-                          <p className="text-[11px] text-neutral-400">{gig.presaleNote}</p>
+                          <p className="text-xs text-neutral-400">{gig.presaleNote}</p>
                         )}
                       </div>
+
+                      <p className="text-xs text-neutral-500 font-mono-num tabular-nums">
+                        출처 {gig.sourceLabel ?? gig.ticketVendor}
+                        <span aria-hidden="true" className="mx-1.5">·</span>
+                        {SCHEDULE_UPDATED_AT}
+                      </p>
                     </div>
                   </div>
 
@@ -158,7 +164,7 @@ export function SavedSchedulesView({
                         href={gig.sourceUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#088F8F] hover:bg-[#067272] text-white text-xs font-semibold transition-colors min-h-[42px] whitespace-nowrap"
+                        className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#088F8F] hover:bg-[#067272] text-white text-xs font-semibold transition-colors min-h-[44px] whitespace-nowrap"
                       >
                         <span>공식 공지 확인</span>
                         <ExternalLink className="w-3.5 h-3.5 shrink-0" />
@@ -168,7 +174,7 @@ export function SavedSchedulesView({
                     <button
                       type="button"
                       onClick={() => onToggleSaveGig(gig)}
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-white/15 text-neutral-300 hover:text-white hover:border-white/30 text-xs font-medium transition-colors min-h-[40px] whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-white/15 text-neutral-300 hover:text-white hover:border-white/30 text-xs font-medium transition-colors min-h-[44px] whitespace-nowrap"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span>저장 해제</span>
@@ -226,7 +232,7 @@ export function SavedSchedulesView({
                   <button
                     type="button"
                     onClick={() => onToggleFollow(bandName)}
-                    className="px-3 py-1.5 rounded-lg border border-white/15 text-xs text-neutral-300 hover:text-white shrink-0 min-h-[36px]"
+                    className="px-4 py-2 rounded-lg border border-white/15 text-xs text-neutral-300 hover:text-white shrink-0 min-h-[44px]"
                   >
                     해제
                   </button>

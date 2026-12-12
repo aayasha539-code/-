@@ -102,7 +102,7 @@ export function CalendarView({
               type="button"
               onClick={handlePrevMonth}
               aria-label="이전 달"
-              className="w-9 h-9 rounded-lg border border-white/10 hover:border-white/25 hover:bg-white/5 text-neutral-300 hover:text-white flex items-center justify-center transition-colors"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg border border-white/10 hover:border-white/25 hover:bg-white/5 text-neutral-300 hover:text-white flex items-center justify-center transition-colors"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -115,7 +115,7 @@ export function CalendarView({
               type="button"
               onClick={handleNextMonth}
               aria-label="다음 달"
-              className="w-9 h-9 rounded-lg border border-white/10 hover:border-white/25 hover:bg-white/5 text-neutral-300 hover:text-white flex items-center justify-center transition-colors"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg border border-white/10 hover:border-white/25 hover:bg-white/5 text-neutral-300 hover:text-white flex items-center justify-center transition-colors"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -152,7 +152,7 @@ export function CalendarView({
                   onClick={() =>
                     setSelectedDate((prev) => (prev === dateStr ? null : dateStr))
                   }
-                  className={`aspect-square rounded-xl p-1.5 flex flex-col items-center justify-between border transition-colors ${
+                  className={`min-h-[48px] sm:aspect-square rounded-xl p-1 flex flex-col items-center justify-between border transition-colors ${
                     isSelected
                       ? 'bg-[#088F8F]/25 border-[#088F8F] text-white'
                       : dayGigs.length > 0
@@ -170,7 +170,7 @@ export function CalendarView({
 
                   {dayGigs.length > 0 ? (
                     <span
-                      className={`text-[10px] font-medium px-1.5 py-0.5 rounded font-mono-num tabular-nums ${
+                      className={`text-xs font-medium px-1 rounded font-mono-num tabular-nums leading-tight ${
                         hasFestival
                           ? 'text-[#F2B441] bg-[#F2B441]/15'
                           : 'text-[#72F2B4] bg-[#088F8F]/25'
@@ -196,7 +196,7 @@ export function CalendarView({
               <button
                 type="button"
                 onClick={() => setSelectedDate(null)}
-                className="text-[#72F2B4] hover:underline font-medium"
+                className="text-[#72F2B4] hover:underline font-medium min-h-[44px] px-2 inline-flex items-center"
               >
                 선택 날짜 해제
               </button>
@@ -223,7 +223,7 @@ export function CalendarView({
               <button
                 type="button"
                 onClick={() => setSelectedDate(null)}
-                className="text-xs font-semibold text-[#72F2B4] hover:underline"
+                className="text-xs font-semibold text-[#72F2B4] hover:underline min-h-[44px] px-4 inline-flex items-center justify-center"
               >
                 {month}월 전체 일정 보기
               </button>
@@ -276,9 +276,9 @@ export function CalendarView({
                     </div>
 
                     <div className="bg-[#121212] border border-white/10 rounded-xl px-3.5 py-2.5 space-y-1">
-                      <div className="flex items-center justify-between gap-2 text-[11px]">
+                      <div className="flex items-center justify-between gap-2 text-xs">
                         <span
-                          className={`inline-flex items-center gap-1 font-semibold ${
+                          className={`inline-flex items-center gap-1 font-semibold shrink-0 ${
                             isUpcomingOpen
                               ? 'text-[#F2B441]'
                               : gig.ticketOpenStatus === 'tba'
@@ -286,7 +286,7 @@ export function CalendarView({
                               : 'text-[#72F2B4]'
                           }`}
                         >
-                          <Clock className="w-3 h-3 shrink-0" />
+                          <Clock className="w-3.5 h-3.5 shrink-0" />
                           <span>
                             {isUpcomingOpen
                               ? '예매 오픈 예정'
@@ -301,15 +301,21 @@ export function CalendarView({
                         {gig.ticketOpenAt}
                       </p>
                       {gig.presaleNote && (
-                        <p className="text-[11px] text-neutral-400">{gig.presaleNote}</p>
+                        <p className="text-xs text-neutral-400">{gig.presaleNote}</p>
                       )}
                     </div>
+
+                    <p className="text-xs text-neutral-500 truncate font-mono-num tabular-nums">
+                      출처 {gig.sourceLabel ?? gig.ticketVendor}
+                      <span aria-hidden="true" className="mx-1.5">·</span>
+                      {SCHEDULE_UPDATED_AT}
+                    </p>
 
                     <div className="flex items-center gap-2 pt-1">
                       <button
                         type="button"
                         onClick={() => onToggleSaveGig(gig)}
-                        className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors min-h-[38px] ${
+                        className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors min-h-[44px] ${
                           saved
                             ? 'bg-[#72F2B4]/15 border border-[#72F2B4] text-[#72F2B4]'
                             : 'bg-white/5 border border-white/10 text-neutral-200 hover:border-white/30 hover:text-white'
@@ -323,10 +329,10 @@ export function CalendarView({
                           href={gig.sourceUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg border border-white/10 text-neutral-300 hover:text-white hover:border-white/30 text-xs font-medium transition-colors min-h-[38px]"
+                          className="inline-flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-lg border border-white/10 text-neutral-300 hover:text-white hover:border-white/30 text-xs font-medium transition-colors min-h-[44px]"
                         >
                           <span>공식 공지</span>
-                          <ExternalLink className="w-3 h-3 shrink-0" />
+                          <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                         </a>
                       )}
                     </div>

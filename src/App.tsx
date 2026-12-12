@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ArtistsView } from './components/ArtistsView';
 import { BandProfileSection } from './components/BandProfileSection';
 import { CalendarView } from './components/CalendarView';
 import { DiscoverySection } from './components/DiscoverySection';
@@ -149,7 +150,10 @@ export default function App() {
                 onSelectBand={handleSearchSubmit}
                 onToggleSaveGig={handleToggleSaveGig}
                 onToggleFollow={handleToggleFollow}
-                onOpenImageCredits={() => setIsImageCreditsOpen(true)}
+                onOpenArtists={() => {
+                  setActiveTab('artists');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
               />
             )}
           </>
@@ -163,9 +167,21 @@ export default function App() {
               onSelectBand={handleSearchSubmit}
               onToggleSaveGig={handleToggleSaveGig}
               onToggleFollow={handleToggleFollow}
-              onOpenImageCredits={() => setIsImageCreditsOpen(true)}
+              onOpenArtists={() => {
+                setActiveTab('artists');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
             />
           </div>
+        )}
+
+        {activeTab === 'artists' && (
+          <ArtistsView
+            followedBands={followedBands}
+            onSelectBand={handleSearchSubmit}
+            onToggleFollow={handleToggleFollow}
+            onOpenImageCredits={() => setIsImageCreditsOpen(true)}
+          />
         )}
 
         {activeTab === 'calendar' && (
@@ -202,32 +218,51 @@ export default function App() {
                 밴드 단독 콘서트 · 라이브 클럽 · 페스티벌 일정 및 예매 오픈 안내
               </p>
             </div>
-            <div className="flex flex-wrap gap-5 text-xs text-neutral-400">
+            <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-neutral-400">
               <button
                 type="button"
-                onClick={() => setActiveTab('explore')}
-                className="hover:text-white transition-colors"
+                onClick={() => {
+                  setActiveTab('explore');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1"
               >
                 공연 일정
               </button>
               <button
                 type="button"
-                onClick={() => setActiveTab('calendar')}
-                className="hover:text-white transition-colors"
+                onClick={() => {
+                  setActiveTab('artists');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1"
+              >
+                아티스트
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('calendar');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1"
               >
                 공연 캘린더
               </button>
               <button
                 type="button"
-                onClick={() => setActiveTab('saved')}
-                className="hover:text-white transition-colors"
+                onClick={() => {
+                  setActiveTab('saved');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="hover:text-white transition-colors inline-flex items-center min-h-[44px] px-1"
               >
                 관심 일정
               </button>
               <button
                 type="button"
                 onClick={() => setIsImageCreditsOpen(true)}
-                className="text-neutral-300 hover:text-[#72F2B4] transition-colors"
+                className="text-neutral-300 hover:text-[#72F2B4] transition-colors inline-flex items-center min-h-[44px] px-1"
               >
                 사진 출처 · 저작권 안내
               </button>

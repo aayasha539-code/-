@@ -5,7 +5,6 @@ import {
   Calendar,
   Clock,
   ExternalLink,
-  Heart,
   MapPin,
   UserPlus,
 } from 'lucide-react';
@@ -26,7 +25,7 @@ interface DiscoverySectionProps {
   onSelectBand: (bandName: string) => void;
   onToggleSaveGig: (gig: Gig) => void;
   onToggleFollow: (bandName: string) => void;
-  onOpenImageCredits: () => void;
+  onOpenArtists: () => void;
 }
 
 type FilterOption =
@@ -56,10 +55,9 @@ export function DiscoverySection({
   onSelectBand,
   onToggleSaveGig,
   onToggleFollow,
-  onOpenImageCredits,
+  onOpenArtists,
 }: DiscoverySectionProps) {
   const [activeFilter, setActiveFilter] = useState<FilterOption>('all');
-  const [artistFilter, setArtistFilter] = useState<'all' | 'upcoming' | 'none'>('all');
   const [showAllRecommendations, setShowAllRecommendations] = useState(false);
 
   const tasteProfile = useMemo(
@@ -108,14 +106,6 @@ export function DiscoverySection({
     return uniqueUpcomingGigs.filter((g) => g.moodTags.includes(activeFilter));
   }, [activeFilter, uniqueUpcomingGigs]);
 
-  const filteredBands = useMemo(() => {
-    if (artistFilter === 'all') return BANDS;
-    return BANDS.filter((band) => {
-      const count = GIGS.filter((g) => g.bandId === band.id).length;
-      return artistFilter === 'upcoming' ? count > 0 : count === 0;
-    });
-  }, [artistFilter]);
-
   const upcomingBandCount = useMemo(
     () => BANDS.filter((b) => GIGS.some((g) => g.bandId === b.id)).length,
     []
@@ -162,18 +152,23 @@ export function DiscoverySection({
               </div>
 
               <div className="mt-6 pt-5 border-t border-white/10 space-y-4">
-                <div className="bg-[#121212] border border-white/10 rounded-xl px-4 py-3">
-                  <p className="text-[11px] font-semibold text-[#F2B441] mb-1">
+                <div className="bg-[#121212] border border-white/10 rounded-xl px-4 py-3 space-y-1">
+                  <p className="text-xs font-semibold text-[#F2B441]">
                     예매 오픈 일정 · {spotlightFestival.ticketVendor}
                   </p>
                   <p className="text-sm font-bold text-white font-mono-num tabular-nums">
                     {spotlightFestival.ticketOpenAt}
                   </p>
                   {spotlightFestival.presaleNote && (
-                    <p className="text-[11px] text-neutral-400 mt-1">
+                    <p className="text-xs text-neutral-400">
                       {spotlightFestival.presaleNote}
                     </p>
                   )}
+                  <p className="text-xs text-neutral-500 pt-1 font-mono-num tabular-nums">
+                    출처 {spotlightFestival.sourceLabel ?? spotlightFestival.ticketVendor}
+                    <span aria-hidden="true" className="mx-1.5">·</span>
+                    {SCHEDULE_UPDATED_AT}
+                  </p>
                 </div>
 
                 <div className="flex items-center gap-2.5">
@@ -235,7 +230,7 @@ export function DiscoverySection({
             <button
               type="button"
               onClick={() => setShowAllRecommendations((prev) => !prev)}
-              className="self-start sm:self-auto px-3.5 py-2 rounded-lg text-xs font-medium bg-[#1E1E1E] text-neutral-300 border border-white/10 hover:text-white hover:border-white/25 transition-colors whitespace-nowrap shrink-0 min-h-[38px]"
+              className="self-start sm:self-auto px-4 py-2.5 rounded-lg text-xs font-medium bg-[#1E1E1E] text-neutral-300 border border-white/10 hover:text-white hover:border-white/25 transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
             >
               {showAllRecommendations
                 ? '간략히 보기'
@@ -258,7 +253,7 @@ export function DiscoverySection({
                   key={bandName}
                   type="button"
                   onClick={() => onToggleFollow(bandName)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#121212] border border-white/10 hover:border-[#088F8F] text-neutral-200 hover:text-white text-xs font-semibold transition-colors whitespace-nowrap min-h-[40px]"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#121212] border border-white/10 hover:border-[#088F8F] text-neutral-200 hover:text-white text-xs font-semibold transition-colors whitespace-nowrap min-h-[44px]"
                 >
                   <UserPlus className="w-3.5 h-3.5 text-[#72F2B4] shrink-0" />
                   <span>{bandName} 팔로우</span>
@@ -300,7 +295,7 @@ export function DiscoverySection({
                         <p className="text-base font-bold text-white truncate group-hover:text-[#72F2B4] transition-colors">
                           {band.name}
                         </p>
-                        <p className="text-[11px] text-neutral-300 truncate">
+                        <p className="text-xs text-neutral-300 truncate">
                           {band.englishName}
                         </p>
                       </div>
@@ -348,7 +343,7 @@ export function DiscoverySection({
                       <button
                         type="button"
                         onClick={() => onToggleFollow(band.name)}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#088F8F] hover:bg-[#067272] text-white text-xs font-semibold transition-colors whitespace-nowrap min-h-[38px]"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-[#088F8F] hover:bg-[#067272] text-white text-xs font-semibold transition-colors whitespace-nowrap min-h-[44px]"
                       >
                         <UserPlus className="w-3.5 h-3.5 shrink-0" />
                         <span>팔로우</span>
@@ -356,7 +351,7 @@ export function DiscoverySection({
                       <button
                         type="button"
                         onClick={() => onSelectBand(band.name)}
-                        className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg border border-white/10 text-neutral-300 hover:text-white hover:border-white/30 text-xs font-medium transition-colors whitespace-nowrap min-h-[38px]"
+                        className="inline-flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-lg border border-white/10 text-neutral-300 hover:text-white hover:border-white/30 text-xs font-medium transition-colors whitespace-nowrap min-h-[44px]"
                       >
                         <span>프로필 · 일정</span>
                         <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -396,7 +391,7 @@ export function DiscoverySection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveFilter(filter.id)}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 min-h-[38px] ${
+                  className={`px-3.5 py-2.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 min-h-[44px] ${
                     active
                       ? 'bg-[#088F8F] text-white'
                       : 'bg-[#1E1E1E] text-neutral-300 border border-white/10 hover:text-white hover:border-white/25'
@@ -420,7 +415,7 @@ export function DiscoverySection({
             <button
               type="button"
               onClick={() => setActiveFilter('all')}
-              className="px-5 py-2.5 rounded-xl bg-[#088F8F] hover:bg-[#067272] text-white text-sm font-semibold transition-colors min-h-[40px]"
+              className="px-5 py-2.5 rounded-xl bg-[#088F8F] hover:bg-[#067272] text-white text-sm font-semibold transition-colors min-h-[44px]"
             >
               전체 일정 보기
             </button>
@@ -482,13 +477,13 @@ export function DiscoverySection({
 
                     <div className="space-y-3 pt-3 border-t border-white/10">
                       <div className="bg-[#121212]/90 border border-white/8 rounded-xl px-3.5 py-2.5 space-y-1">
-                        <div className="flex items-center justify-between gap-2 text-[11px]">
+                        <div className="flex items-center justify-between gap-2 text-xs">
                           <span
-                            className={`font-semibold inline-flex items-center gap-1 ${
+                            className={`font-semibold inline-flex items-center gap-1 shrink-0 ${
                               isUpcomingOpen ? 'text-[#F2B441]' : 'text-[#72F2B4]'
                             }`}
                           >
-                            <Clock className="w-3 h-3 shrink-0" />
+                            <Clock className="w-3.5 h-3.5 shrink-0" />
                             <span>
                               {isUpcomingOpen
                                 ? '예매 오픈 예정'
@@ -503,17 +498,23 @@ export function DiscoverySection({
                           {gig.ticketOpenAt}
                         </p>
                         {gig.presaleNote && (
-                          <p className="text-[11px] text-neutral-400 truncate">
+                          <p className="text-xs text-neutral-400 truncate">
                             {gig.presaleNote}
                           </p>
                         )}
                       </div>
 
+                      <p className="text-xs text-neutral-500 truncate font-mono-num tabular-nums">
+                        출처 {gig.sourceLabel ?? gig.ticketVendor}
+                        <span aria-hidden="true" className="mx-1.5">·</span>
+                        {SCHEDULE_UPDATED_AT}
+                      </p>
+
                       <div className="flex items-center justify-between gap-2">
                         <button
                           type="button"
                           onClick={() => onToggleSaveGig(gig)}
-                          className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap min-h-[38px] ${
+                          className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap min-h-[44px] ${
                             saved
                               ? 'bg-[#72F2B4]/15 border border-[#72F2B4] text-[#72F2B4]'
                               : 'bg-white/5 border border-white/10 text-neutral-200 hover:border-white/30 hover:text-white'
@@ -527,10 +528,10 @@ export function DiscoverySection({
                             href={gig.sourceUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg border border-white/10 text-neutral-300 hover:text-white hover:border-white/30 text-xs font-medium transition-colors whitespace-nowrap min-h-[38px]"
+                            className="inline-flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-lg border border-white/10 text-neutral-300 hover:text-white hover:border-white/30 text-xs font-medium transition-colors whitespace-nowrap min-h-[44px]"
                           >
                             <span>공식 공지</span>
-                            <ExternalLink className="w-3 h-3 shrink-0" />
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                           </a>
                         )}
                       </div>
@@ -543,120 +544,26 @@ export function DiscoverySection({
         )}
       </section>
 
-      {/* Official Channels & Bands Directory */}
-      <section aria-label="등록된 공식 채널 밴드 디렉토리">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      {/* Compact Link to Dedicated Artists Tab */}
+      <section aria-label="아티스트 전체 보기 안내">
+        <div className="bg-[#1E1E1E] border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-white tracking-tight">
-              공식 채널 연동 아티스트
+            <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+              공식 채널 연동 아티스트 모아보기
             </h2>
-            <p className="text-xs text-neutral-400 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span>
-                총 <span className="font-mono-num tabular-nums text-neutral-200">{BANDS.length}</span>팀 연동 · 예정 공연 보유{' '}
-                <span className="font-mono-num tabular-nums text-[#72F2B4]">{upcomingBandCount}</span>팀
-              </span>
-              <span aria-hidden="true" className="text-neutral-600">·</span>
-              <button
-                type="button"
-                onClick={onOpenImageCredits}
-                className="text-neutral-300 hover:text-[#72F2B4] underline underline-offset-4 transition-colors"
-              >
-                아티스트 사진 출처 · 저작권 안내
-              </button>
+            <p className="text-sm text-neutral-400 mt-1">
+              총 <span className="font-mono-num tabular-nums text-neutral-200">{BANDS.length}</span>팀 연동 · 예정 공연 보유{' '}
+              <span className="font-mono-num tabular-nums text-[#72F2B4]">{upcomingBandCount}</span>팀의 공식 채널과 일정을 아티스트 탭에서 한눈에 찾아보세요.
             </p>
           </div>
-
-          <div className="flex items-center gap-1.5 bg-[#1E1E1E] border border-white/10 p-1 rounded-xl self-start">
-            {[
-              { id: 'all' as const, label: `전체 (${BANDS.length})` },
-              { id: 'upcoming' as const, label: `예정 공연 (${upcomingBandCount})` },
-              { id: 'none' as const, label: `일정 없음 (${BANDS.length - upcomingBandCount})` },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setArtistFilter(tab.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap font-mono-num tabular-nums ${
-                  artistFilter === tab.id
-                    ? 'bg-[#088F8F] text-white'
-                    : 'text-neutral-400 hover:text-white'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredBands.map((band) => {
-            const count = GIGS.filter((g) => g.bandId === band.id).length;
-            const isFollowed = followedBands.includes(band.name);
-            return (
-              <div
-                key={band.id}
-                className="bg-[#1E1E1E] border border-white/10 hover:border-[#088F8F]/70 rounded-2xl p-4 flex items-center gap-3 transition-colors group"
-              >
-                <button
-                  type="button"
-                  onClick={() => onSelectBand(band.name)}
-                  className="flex items-center gap-3.5 text-left flex-1 min-w-0"
-                >
-                  <div className="w-14 h-14 rounded-full overflow-hidden shrink-0 border border-white/10">
-                    <SmartImage
-                      src={band.imageUrl}
-                      alt={band.name}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="font-bold text-white truncate group-hover:text-[#72F2B4] transition-colors">
-                        {band.name}
-                      </p>
-                    </div>
-                    <p className="text-xs text-neutral-400 truncate mt-0.5">
-                      {band.officialLabel}
-                    </p>
-                    <p
-                      className={`text-xs font-mono-num tabular-nums mt-1.5 ${
-                        count > 0 ? 'text-[#088F8F]' : 'text-neutral-500'
-                      }`}
-                    >
-                      {count > 0 ? `예정 공연 ${count}건` : '예정된 공연 없음'}
-                    </p>
-                  </div>
-                </button>
-
-                <div className="flex items-center gap-1 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => onToggleFollow(band.name)}
-                    aria-label={isFollowed ? `${band.name} 팔로우 해제` : `${band.name} 팔로우`}
-                    aria-pressed={isFollowed}
-                    className={`p-2 rounded-lg transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center ${
-                      isFollowed
-                        ? 'text-[#72F2B4] bg-[#72F2B4]/10 hover:bg-[#72F2B4]/20'
-                        : 'text-neutral-500 hover:text-white hover:bg-white/5'
-                    }`}
-                  >
-                    <Heart className={`w-4 h-4 ${isFollowed ? 'fill-current' : ''}`} />
-                  </button>
-                  {band.officialUrl && (
-                    <a
-                      href={band.officialUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${band.name} 공식 채널 열기`}
-                      className="p-2 rounded-lg text-neutral-500 hover:text-white hover:bg-white/5 shrink-0 transition-colors min-w-[36px] min-h-[36px] flex items-center justify-center"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  )}
-                </div>
-              </div>
-            );
-          })}
+          <button
+            type="button"
+            onClick={onOpenArtists}
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#088F8F] hover:bg-[#067272] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
+          >
+            <span>아티스트 전체 보기</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
+          </button>
         </div>
       </section>
     </div>

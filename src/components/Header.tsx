@@ -12,6 +12,7 @@ interface HeaderProps {
 const NAV_ITEMS: { id: Exclude<ActiveTab, 'saved'>; label: string }[] = [
   { id: 'home', label: '홈' },
   { id: 'explore', label: '공연 일정' },
+  { id: 'artists', label: '아티스트' },
   { id: 'calendar', label: '캘린더' },
 ];
 

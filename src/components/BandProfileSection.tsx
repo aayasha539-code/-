@@ -115,7 +115,7 @@ export function BandProfileSection({
                   key={bandName}
                   type="button"
                   onClick={() => onSelectBand(bandName)}
-                  className="px-4 py-2 rounded-full bg-[#121212] border border-white/10 text-neutral-200 hover:text-[#72F2B4] hover:border-[#72F2B4]/60 text-xs font-medium transition-colors min-h-[38px]"
+                  className="px-4 py-2.5 rounded-full bg-[#121212] border border-white/10 text-neutral-200 hover:text-[#72F2B4] hover:border-[#72F2B4]/60 text-xs font-medium transition-colors min-h-[44px]"
                 >
                   {bandName}
                 </button>
@@ -192,7 +192,7 @@ export function BandProfileSection({
                     href={displayBand.officialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-white/15 text-neutral-200 hover:text-white hover:border-white/35 text-xs font-medium transition-colors whitespace-nowrap min-h-[40px]"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-white/15 text-neutral-200 hover:text-white hover:border-white/35 text-xs font-medium transition-colors whitespace-nowrap min-h-[44px]"
                   >
                     <span>{displayBand.officialLabel || '공식 채널'}</span>
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" />
@@ -201,7 +201,7 @@ export function BandProfileSection({
                 <button
                   type="button"
                   onClick={() => onToggleFollow(displayBand.name)}
-                  className={`inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold transition-colors whitespace-nowrap shrink-0 min-h-[40px] focus-visible:outline-2 focus-visible:outline-[#72F2B4] ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold transition-colors whitespace-nowrap shrink-0 min-h-[44px] focus-visible:outline-2 focus-visible:outline-[#72F2B4] ${
                     isFollowed
                       ? 'bg-[#72F2B4] text-[#121212]'
                       : 'border border-[#72F2B4] text-[#72F2B4] hover:bg-[#72F2B4]/10'
@@ -325,7 +325,7 @@ export function BandProfileSection({
                   href={displayBand.officialUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#088F8F] hover:bg-[#067272] text-white text-sm font-semibold transition-colors min-h-[42px]"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#088F8F] hover:bg-[#067272] text-white text-sm font-semibold transition-colors min-h-[44px]"
                 >
                   <span>공식 채널에서 최신 공지 확인</span>
                   <ExternalLink className="w-4 h-4 shrink-0" />
@@ -335,7 +335,7 @@ export function BandProfileSection({
                 <button
                   type="button"
                   onClick={() => onToggleFollow(displayBand.name)}
-                  className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors min-h-[42px] ${
+                  className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors min-h-[44px] ${
                     isFollowed
                       ? 'bg-[#72F2B4] text-[#121212]'
                       : 'border border-[#72F2B4]/60 text-[#72F2B4] hover:bg-[#72F2B4]/10'
@@ -357,7 +357,7 @@ export function BandProfileSection({
               <button
                 type="button"
                 onClick={onClearSearch}
-                className="px-5 py-2.5 rounded-xl border border-white/15 text-neutral-200 hover:text-white hover:border-white/30 text-sm font-medium transition-colors min-h-[42px]"
+                className="px-5 py-2.5 rounded-xl border border-white/15 text-neutral-200 hover:text-white hover:border-white/30 text-sm font-medium transition-colors min-h-[44px]"
               >
                 다른 공연 둘러보기
               </button>
@@ -448,11 +448,17 @@ export function BandProfileSection({
                           <span className="text-neutral-300">{gig.ticketVendor}</span>
                         </div>
                         {gig.presaleNote && (
-                          <p className="text-[11px] text-neutral-400">
+                          <p className="text-xs text-neutral-400">
                             {gig.presaleNote}
                           </p>
                         )}
                       </div>
+
+                      <p className="text-xs text-neutral-500 font-mono-num tabular-nums">
+                        출처 {gig.sourceLabel ?? gig.ticketVendor}
+                        <span aria-hidden="true" className="mx-1.5">·</span>
+                        {SCHEDULE_UPDATED_AT}
+                      </p>
                     </div>
                   </div>
 
@@ -460,7 +466,7 @@ export function BandProfileSection({
                     <button
                       type="button"
                       onClick={() => onToggleSaveGig(gig)}
-                      className={`flex-1 md:flex-none inline-flex items-center justify-center gap-2 font-semibold py-2.5 px-5 rounded-xl text-sm transition-colors whitespace-nowrap min-h-[42px] focus-visible:outline-2 focus-visible:outline-[#72F2B4] ${
+                      className={`flex-1 md:flex-none inline-flex items-center justify-center gap-2 font-semibold py-2.5 px-5 rounded-xl text-sm transition-colors whitespace-nowrap min-h-[44px] focus-visible:outline-2 focus-visible:outline-[#72F2B4] ${
                         saved
                           ? 'bg-[#72F2B4] text-[#121212]'
                           : 'bg-[#088F8F] hover:bg-[#067272] text-white'
@@ -475,7 +481,7 @@ export function BandProfileSection({
                         href={gig.sourceUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl border border-white/15 text-neutral-200 hover:text-white hover:border-white/35 text-xs font-medium transition-colors whitespace-nowrap min-h-[42px]"
+                        className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl border border-white/15 text-neutral-200 hover:text-white hover:border-white/35 text-xs font-medium transition-colors whitespace-nowrap min-h-[44px]"
                       >
                         <span>공식 공지</span>
                         <ExternalLink className="w-3.5 h-3.5 shrink-0" />

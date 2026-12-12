@@ -52,7 +52,7 @@ export function ImageCreditsModal({ isOpen, onClose }: ImageCreditsModalProps) {
             type="button"
             onClick={onClose}
             aria-label="사진 출처 안내 닫기"
-            className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors shrink-0 min-w-[40px] min-h-[40px] flex items-center justify-center"
+            className="p-2 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center"
           >
             <X className="w-5 h-5" />
           </button>
@@ -141,7 +141,7 @@ export function ImageCreditsModal({ isOpen, onClose }: ImageCreditsModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-[#088F8F] hover:bg-[#067272] text-white text-xs font-semibold transition-colors min-h-[40px]"
+            className="px-5 py-2.5 rounded-xl bg-[#088F8F] hover:bg-[#067272] text-white text-xs font-semibold transition-colors min-h-[44px]"
           >
             닫기
           </button>

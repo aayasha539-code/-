@@ -32,7 +32,7 @@ export function Toast({ toast, onDismiss }: ToastProps) {
         type="button"
         onClick={onDismiss}
         aria-label="알림 닫기"
-        className="text-neutral-400 hover:text-white p-1 rounded-lg focus-visible:outline-2 focus-visible:outline-[#088F8F] shrink-0"
+        className="text-neutral-400 hover:text-white rounded-lg focus-visible:outline-2 focus-visible:outline-[#088F8F] shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center -mr-2"
       >
         <X className="w-4 h-4" />
       </button>

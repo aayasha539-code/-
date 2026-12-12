@@ -89,13 +89,13 @@ export function HeroSearch({
             }`}
           />
 
-          <div className="absolute right-2 flex items-center gap-1.5">
+          <div className="absolute right-2 flex items-center gap-1">
             {inputValue && (
               <button
                 type="button"
                 onClick={handleReset}
                 aria-label="검색어 지우기"
-                className="p-2 text-neutral-400 hover:text-white rounded-full transition-colors min-w-[40px] min-h-[40px] flex items-center justify-center"
+                className="p-2 text-neutral-400 hover:text-white rounded-full transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -104,7 +104,7 @@ export function HeroSearch({
               type="submit"
               aria-label="공연 검색"
               className={`bg-[#088F8F] hover:bg-[#067272] text-white rounded-full flex items-center justify-center transition-colors shadow-md focus-visible:outline-2 focus-visible:outline-[#72F2B4] ${
-                isCompact ? 'w-10 h-10' : 'w-12 h-12'
+                isCompact ? 'w-11 h-11 min-w-[44px] min-h-[44px]' : 'w-12 h-12 min-w-[48px] min-h-[48px]'
               }`}
             >
               <Search className="w-5 h-5" />
@@ -121,7 +121,7 @@ export function HeroSearch({
                   key={band.id}
                   type="button"
                   onMouseDown={() => handleQuickSelect(band.name)}
-                  className="w-full px-5 py-3 flex items-center justify-between gap-4 hover:bg-white/5 transition-colors border-b border-white/5 last:border-b-0"
+                  className="w-full px-5 py-3 min-h-[48px] flex items-center justify-between gap-4 hover:bg-white/5 transition-colors border-b border-white/5 last:border-b-0"
                 >
                   <div className="min-w-0">
                     <span className="font-semibold text-white">{band.name}</span>
@@ -152,7 +152,7 @@ export function HeroSearch({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 text-[#72F2B4] hover:underline font-medium py-1"
+            className="inline-flex items-center gap-1.5 text-[#72F2B4] hover:underline font-medium px-2 min-h-[44px]"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>전체 공연 홈으로</span>
@@ -169,7 +169,7 @@ export function HeroSearch({
                 key={name}
                 type="button"
                 onClick={() => handleQuickSelect(name)}
-                className="px-4 py-2 rounded-full bg-[#1E1E1E] border border-white/10 text-neutral-200 hover:text-[#F2B441] hover:border-[#F2B441]/60 text-sm font-medium transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
+                className="px-4 py-2.5 rounded-full bg-[#1E1E1E] border border-white/10 text-neutral-200 hover:text-[#F2B441] hover:border-[#F2B441]/60 text-sm font-medium transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
               >
                 # {name}
               </button>
