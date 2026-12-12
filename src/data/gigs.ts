@@ -1567,7 +1567,7 @@ export const GIGS: Gig[] = [
 
 export const TRENDING_BAND_NAMES = ['엔플라잉', '한로로', '넬', 'YB', '라쿠나', '터치드'];
 
-export const INITIAL_SAVED_GIG_IDS: string[] = ['gig-cdf-silica', 'gig-touched-highlight5'];
+export const INITIAL_SAVED_GIG_IDS: string[] = [];
 
 /**
  * Deduplicate shared festival/joint events for general browse views

@@ -11,8 +11,8 @@ import { Toast, ToastMessage } from './components/Toast';
 import { getUniqueEvents, GIGS, INITIAL_SAVED_GIG_IDS } from './data/gigs';
 import { ActiveTab, Gig } from './types/gig';
 
-const STORAGE_SAVED_KEY = 'gigtracker_saved_gigs_v1';
-const STORAGE_FOLLOWS_KEY = 'gigtracker_follows_v1';
+const STORAGE_SAVED_KEY = 'gigtracker_saved_gigs_v2';
+const STORAGE_FOLLOWS_KEY = 'gigtracker_follows_v2';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('home');
@@ -32,9 +32,9 @@ export default function App() {
   const [followedBands, setFollowedBands] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_FOLLOWS_KEY);
-      return saved ? (JSON.parse(saved) as string[]) : ['실리카겔', '터치드'];
+      return saved ? (JSON.parse(saved) as string[]) : [];
     } catch {
-      return ['실리카겔', '터치드'];
+      return [];
     }
   });
 
