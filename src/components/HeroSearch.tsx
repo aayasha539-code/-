@@ -64,7 +64,7 @@ export function HeroSearch({
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#088F8F] to-[#72F2B4]">
             밴드
           </span>
-          의 무대를
+          의 공연을
           <br />
           기다리고 계신가요?
         </h1>
